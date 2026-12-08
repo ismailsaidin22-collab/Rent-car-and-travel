@@ -1,16 +1,20 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>IZUHA Rental & Travel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
+:root{--f:"Nunito","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+*{box-sizing:border-box;font-family:var(--f)}
 body{margin:0;background:#f1f5f9;color:#1e293b;padding-bottom:80px}
 header{background:#0f172a;color:#fff;padding:14px 16px;position:sticky;top:0;z-index:10}
 header h1{margin:0;font-size:20px}header p{margin:2px 0 0;font-size:12px;color:#cbd5e1}
 .marquee{background:#facc15;color:#111;overflow:hidden;white-space:nowrap;padding:8px 0;font-weight:bold;font-size:14px}
 .marquee span{display:inline-block;padding-left:100%;animation:jalan 22s linear infinite}
 @keyframes jalan{to{transform:translateX(-100%)}}
-nav{display:flex;gap:8px;overflow-x:auto;padding:10px;background:#fff;position:sticky;top:58px;z-index:9;border-bottom:1px solid #ddd}
-nav button{white-space:nowrap;border:1px solid #0f172a;background:#fff;padding:8px 12px;border-radius:20px;cursor:pointer;font-weight:bold}
-nav button.active{background:#0f172a;color:#fff}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px;background:#fff;border-bottom:1px solid #ddd;max-width:900px;margin:auto}
+nav button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;border:1px solid #e2e8f0;background:#f8fafc;padding:9px 2px 8px;border-radius:12px;cursor:pointer;font-weight:700;font-size:11px;line-height:1.2;color:#0f172a;min-width:0;word-break:break-word}
+nav button .ic{width:34px;height:34px;border-radius:50%;background:#e0f2fe;display:flex;align-items:center;justify-content:center;font-size:17px}
+nav button.active{background:#0f172a;color:#fff;border-color:#0f172a}
+nav button.active .ic{background:#facc15}
 .container{padding:12px;max-width:900px;margin:auto}
 .card{background:#fff;border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 2px 6px rgba(0,0,0,.06)}
 h2{margin:0 0 10px;font-size:18px}h3{margin:14px 0 6px;font-size:15px}
@@ -35,7 +39,9 @@ table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:10px}
 th,td{border:1px solid #e2e8f0;padding:8px;text-align:left}th{background:#f8fafc}
 footer{position:fixed;bottom:0;left:0;right:0;background:#0f172a;color:#fff;text-align:center;padding:12px;font-size:13px;z-index:20}
 footer a{color:#facc15;font-weight:bold;text-decoration:none}
-.hidden{display:none}.flex{display:flex;gap:8px}.flex button{flex:1}
+.hidden{display:none}
+#app{scroll-margin-top:66px}
+.fab{position:fixed;right:12px;bottom:82px;z-index:25;border:0;background:#0f172a;color:#facc15;font-weight:800;font-size:13px;padding:10px 14px;border-radius:24px;box-shadow:0 3px 10px rgba(0,0,0,.3);cursor:pointer}.flex{display:flex;gap:8px}.flex button{flex:1}
 @media(max-width:500px){.grid{grid-template-columns:1fr}}
 .road{position:relative;height:76px;overflow:hidden;background:linear-gradient(#e0f2fe,#f8fafc);border-bottom:1px solid #cbd5e1;pointer-events:none}
 .road:after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:#475569}
@@ -64,11 +70,42 @@ footer a{color:#facc15;font-weight:bold;text-decoration:none}
 @keyframes sw{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
 @keyframes smk{0%,25%,36%,100%{opacity:0;transform:none}27%{opacity:.7}36%{transform:translate(16px,-8px) scale(2.4)}}
 @media(prefers-reduced-motion:reduce){.road *{animation:none!important}.ppl{display:none}}
-@media print{header,nav,footer,.marquee,.road,button,.noprint{display:none!important}}
+
+.splash{position:fixed;inset:0;z-index:100;background:linear-gradient(160deg,#0f172a 0%,#1e3a8a 60%,#2563eb 100%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:20px;transition:opacity .5s ease,visibility .5s}
+.splash.out{opacity:0;visibility:hidden}
+.ringw{position:relative;width:150px;height:150px;margin-bottom:18px}
+.ringw svg.rg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.rg circle{fill:none;stroke-width:8}
+.rg .tr{stroke:rgba(255,255,255,.18)}
+.rg .pg{stroke:#facc15;stroke-linecap:round;stroke-dasharray:408.4;stroke-dashoffset:408.4}
+.logo{position:absolute;inset:14px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+.logo svg{width:76px;height:auto}
+.splash h1{margin:0;font-size:24px;font-weight:800;letter-spacing:1.5px}
+.splash .sub{font-size:12px;font-weight:700;letter-spacing:3px;color:#bfdbfe}
+.splash .pct{font-size:44px;font-weight:800;line-height:1;margin-top:20px;font-variant-numeric:tabular-nums}
+.splash .st{font-size:13px;color:#cbd5e1;min-height:20px;margin-top:6px}
+@media print{header,nav,footer,.marquee,.road,button,.noprint,.splash{display:none!important}}
 </style></head><body>
+<div class="splash" id="splash" role="progressbar" aria-label="Memuat aplikasi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+<div class="ringw"><svg class="rg" viewBox="0 0 150 150"><circle class="tr" cx="75" cy="75" r="65"/><circle class="pg" id="spRing" cx="75" cy="75" r="65"/></svg>
+<div class="logo"><svg viewBox="0 0 120 50"><path d="M5 35L5 28Q5 25 9 24L28 20L40 9Q41 8 44 8L96 8Q100 8 102 11L108 22Q113 23 114 28L114 35Z" fill="#1e3a8a"/><path d="M33 20.2L41.5 10.5H58V20.2Z M61 10.5H77V20.2H61Z M80 10.5H95.5L99.5 12.5L103.5 20.2H80Z" fill="#bfdbfe"/><circle cx="28" cy="36" r="8" fill="#0f172a"/><circle cx="28" cy="36" r="3.5" fill="#e2e8f0"/><circle cx="92" cy="36" r="8" fill="#0f172a"/><circle cx="92" cy="36" r="3.5" fill="#e2e8f0"/><rect x="108" y="24" width="6" height="6" rx="1.5" fill="#facc15"/></svg></div></div>
+<h1>TRAVEL &amp; RENTAL CAR</h1><div class="sub">IZUHA • KUBANG</div>
+<div class="pct" id="spPct">0%</div><div class="st" id="spSt">Menyiapkan aplikasi...</div>
+</div>
+<script>
+(function(){var sp=document.getElementById('splash'),ring=document.getElementById('spRing'),pc=document.getElementById('spPct'),st=document.getElementById('spSt'),C=408.4,T=2800,t0=null,
+M=[[0,'Menyiapkan aplikasi...'],[30,'Memuat data armada...'],[60,'Memuat rute & jadwal...'],[90,'Menghitung laporan...'],[100,'Travel & Rental Car siap dipakai']];
+function done(){sp.classList.add('out');setTimeout(function(){sp.style.display='none'},600)}
+function step(t){if(t0===null)t0=t;var x=Math.min(1,(t-t0)/T),e=x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2,v=Math.round(e*100),m=M[0][1];
+for(var i=0;i<M.length;i++)if(v>=M[i][0])m=M[i][1];
+pc.textContent=v+'%';st.textContent=m;ring.style.strokeDashoffset=C*(1-v/100);sp.setAttribute('aria-valuenow',v);
+if(x<1)requestAnimationFrame(step);else setTimeout(done,350)}
+try{requestAnimationFrame(step)}catch(e){done()}
+setTimeout(done,9000)})();
+</script>
 <header><h1>🚗 IZUHA Rental & Travel</h1><p>Kubang • Rental Mobil • Travel Antar Kota • Antar Jemput</p></header>
 <div class="marquee"><span>Selamat datang di aplikasi rental dan travel mobil. &nbsp; • &nbsp; Booking Travel Pekanbaru - Dumai - Duri - Bagan Batu &nbsp; • &nbsp; Sewa Mobil Harian & Mingguan &nbsp; • &nbsp; Hubungi WA 0852-6370-0456 &nbsp; • &nbsp;</span></div>
-<nav id="nav"></nav>
+<nav id="nav" aria-label="Menu utama"></nav>
 <div class="road" aria-hidden="true">
 <div class="sm"></div><div class="sm" style="animation-delay:.5s"></div>
 <svg class="ppl" viewBox="0 0 14 38">
@@ -165,6 +202,7 @@ footer a{color:#facc15;font-weight:bold;text-decoration:none}
 <button class="btn btn-gray" onclick="ekspor()">⬇️ Ekspor Backup Data</button>
 <label class="noprint">Pulihkan dari Backup (.json)</label><input type="file" accept=".json" onchange="impor(event)" class="noprint"></div></div>
 </div>
+<button class="fab hidden" id="fab" onclick="window.scrollTo({top:0,behavior:'smooth'})">☰ Menu</button>
 <datalist id="dlPlg"></datalist>
 <footer>Powered by <a href="https://wa.me/6285263700456" target="_blank">IZUHA COMPANY TEAM ©2026</a> • Klik untuk chat WA</footer>
 
@@ -172,13 +210,13 @@ footer a{color:#facc15;font-weight:bold;text-decoration:none}
 const KEY='izuha_rental_v2',EDIT={};
 let DB={};try{DB=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 const $=id=>document.getElementById(id),V=id=>$(id).value,N=id=>Number($(id).value)||0;
-const get=k=>DB[k]||(DB[k]=[]),save=()=>localStorage.setItem(KEY,JSON.stringify(DB));
+const get=k=>DB[k]||(DB[k]=[]),save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){alert('Data gagal disimpan (penyimpanan browser diblokir / penuh)')}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const E=x=>Object.fromEntries(Object.entries(x).map(([k,v])=>[k,typeof v=='string'?esc(v):v]));
 const rp=n=>'Rp '+(Number(n)||0).toLocaleString('id-ID'),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const days=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5),by=(k,id)=>get(k).find(x=>x.id==id);
-const aktif=x=>x.status!='Batal',sum=(a,f)=>a.reduce((s,x)=>s+(Number(f(x))||0),0);
+const aktif=x=>x.status!='Batal',blok=x=>x.status!='Batal'&&x.status!='Selesai',sum=(a,f)=>a.reduce((s,x)=>s+(Number(f(x))||0),0);
 const amt=x=>x.status=='Batal'?(x.hangus||0):x.total;
 const badge=s=>`<span class="badge ${/Batal|Rusak|Servis|Libur|Sisa/.test(s)?'red':''}">${s}</span>`;
 const tx=k=>get('booking').find(x=>x.kode==k)||get('sewa').find(x=>x.kode==k);
@@ -190,10 +228,10 @@ function fillSel(id,a){const e=$(id),o=e.value;e.innerHTML=a.map(x=>{x=Array.isA
 function itemHTML(t,s,b){return`<div class="item"><div><b>${t}</b><small>${s}</small></div><div class="act">${b}</div></div>`}
 
 /* ---------- status otomatis ---------- */
-const stMobil=(m,d)=>m.status!='Tersedia'?m.status:(get('sewa').some(s=>aktif(s)&&s.mobilId==m.id&&s.pinjam<=d&&d<=s.kembali)?'Disewa':'Tersedia');
-const stSopir=(s,d)=>s.status=='Libur'?'Libur':(get('sewa').some(x=>aktif(x)&&x.sopirId==s.id&&x.pinjam<=d&&d<=x.kembali)||get('booking').some(x=>aktif(x)&&x.sopirId==s.id&&x.tgl==d)?'Jalan':'Siap');
-const busyMobil=(id,a,b,skipBk)=>get('sewa').some(s=>aktif(s)&&s.mobilId==id&&s.pinjam<=b&&a<=s.kembali)||(!skipBk&&get('booking').some(x=>aktif(x)&&x.mobilId==id&&x.tgl>=a&&x.tgl<=b));
-const busySopir=(id,a,b,jam,trip)=>get('sewa').some(s=>aktif(s)&&s.sopirId==id&&s.pinjam<=b&&a<=s.kembali)||get('booking').some(x=>aktif(x)&&x.sopirId==id&&x.tgl>=a&&x.tgl<=b&&(jam?(x.tgl==a&&x.jam==jam&&x.trip!=trip):true));
+const stMobil=(m,d)=>m.status!='Tersedia'?m.status:(get('sewa').some(s=>blok(s)&&s.mobilId==m.id&&s.pinjam<=d&&d<=s.kembali)?'Disewa':'Tersedia');
+const stSopir=(s,d)=>s.status=='Libur'?'Libur':(get('sewa').some(x=>blok(x)&&x.sopirId==s.id&&x.pinjam<=d&&d<=x.kembali)||get('booking').some(x=>blok(x)&&x.sopirId==s.id&&x.tgl==d)?'Jalan':'Siap');
+const busyMobil=(id,a,b,skipBk)=>get('sewa').some(s=>blok(s)&&s.mobilId==id&&s.pinjam<=b&&a<=s.kembali)||(!skipBk&&get('booking').some(x=>blok(x)&&x.mobilId==id&&x.tgl>=a&&x.tgl<=b));
+const busySopir=(id,a,b,jam,trip)=>get('sewa').some(s=>blok(s)&&s.sopirId==id&&s.pinjam<=b&&a<=s.kembali)||get('booking').some(x=>blok(x)&&x.sopirId==id&&x.tgl>=a&&x.tgl<=b&&(jam?(x.tgl==a&&x.jam==jam&&x.trip!=trip):true));
 function cekSopir(id,a,b,jam,trip){if(!id)return'';const s=by('sopir',id);if(s.status=='Libur')return'Sopir sedang libur';if(s.masa&&s.masa<b)return'SIM sopir habis sebelum tanggal tersebut ('+s.masa+')';if(busySopir(id,a,b,jam,trip))return'Sopir sudah punya jadwal lain di waktu itu';return''}
 function promoCalc(kode,sub,tgl){kode=(kode||'').trim().toUpperCase();if(!kode)return{d:0,m:''};const p=get('promo').find(x=>x.kode==kode);
 if(!p)return{d:0,m:'❌ Kode promo tidak ditemukan',bad:1};if(p.sampai&&p.sampai<tgl)return{d:0,m:'❌ Promo sudah kedaluwarsa',bad:1};
@@ -216,7 +254,7 @@ promo:{t:'🎁 Master Promo',u:'kode',f:[['kode','Kode Promo','t','HEMAT10',1],[
  chk:o=>{o.kode=o.kode.toUpperCase();if(o.tipe=='Persen'&&o.nilai>100)return'Persen maksimal 100'},d:x=>[x.kode,`${x.tipe=='Persen'?x.nilai+'%':rp(x.nilai)}${x.maks>0?' (maks '+rp(x.maks)+')':''} • Sampai: ${x.sampai||'-'}${x.sampai&&x.sampai<today()?' ⚠️ kedaluwarsa':''}`]},
 biaya:{t:'🧾 Master Biaya',f:[['nama','Jenis Biaya','t','Servis, Ganti Oli, BBM',1],['ket','Keterangan','t']],d:x=>[x.nama,x.ket]},
 bayar:{t:'💳 Master Metode Pembayaran',f:[['nama','Metode','t','Cash / QRIS / DANA',1],['rek','No. Rekening / No. HP','t','BRI 1234 / 0852xxxx']],d:x=>[x.nama,x.rek]},
-karyawan:{t:'👨‍💼 Master Karyawan',f:[['nama','Nama','t','Nama karyawan',1],['jabatan','Jabatan','s',['Owner','Admin','Kasir','Sopir']],['user','Username','t','admin',1],['pass','Password (disimpan terenkripsi hash)','p']],d:x=>[x.nama,`${x.jabatan} • Username: ${x.user}`]},
+karyawan:{t:'👨‍💼 Master Karyawan',u:'user',f:[['nama','Nama','t','Nama karyawan',1],['jabatan','Jabatan','s',['Owner','Admin','Kasir','Sopir']],['user','Username','t','admin',1],['pass','Password (disimpan terenkripsi hash)','p']],d:x=>[x.nama,`${x.jabatan} • Username: ${x.user}`]},
 pengeluaran:{t:'💸 Pengeluaran Operasional',f:[['tgl','Tanggal','d'],['jenis','Jenis Biaya (dari Master Biaya)','s',()=>get('biaya').map(x=>x.nama),1],['mobilId','Mobil','s',()=>[['','Umum / Non-mobil'],...get('mobil').map(m=>[m.id,m.nama+' '+m.plat])]],['nominal','Nominal','n','250000',1],['ket','Keterangan','t','Ganti oli + filter']],
  d:x=>[x.jenis+' - '+esc(mobL(x.mobilId)),`Tgl: ${x.tgl} • ${rp(x.nominal)} • ${x.ket}`]}
 };
@@ -226,14 +264,14 @@ function formHTML(k){return M[k].f.map(([f,l,t,o,r])=>{const id=k+'_'+f;let i;
 if(t=='s')i=`<select id="${id}"></select>`;else if(t=='a')i=`<textarea id="${id}" placeholder="${o||''}"></textarea>`;
 else i=`<input id="${id}" type="${t=='n'?'number':t=='d'?'date':t=='p'?'password':'text'}" ${t=='k'?'readonly':''} placeholder="${o||''}" ${t=='n'?'min="0"':''}>`;
 return`<label>${l}${r?' *':''}</label>`+i}).join('')}
-function build(){$('nav').innerHTML=PG.map(([id,l])=>`<button id="n_${id}" onclick="show('${id}')">${l}</button>`).join('');
+function build(){$('nav').innerHTML=PG.map(([id,l])=>{const i=l.indexOf(' ');return`<button id="n_${id}" onclick="show('${id}')"><span class="ic">${l.slice(0,i)}</span><span>${l.slice(i+1)}</span></button>`}).join('');
 Object.keys(M).forEach(k=>{const d=document.createElement('div');d.id=k;d.className='page hidden';
 d.innerHTML=`<div class="card"><h2 id="t_${k}">${M[k].t}</h2>${formHTML(k)}<button class="btn" onclick="saveM('${k}')">💾 Simpan</button><button id="cx_${k}" class="btn btn-gray hidden" onclick="resetM('${k}')">Batal Edit</button></div><div class="card"><h2>Daftar</h2><div id="list_${k}"></div></div>`;$('app').appendChild(d)})}
 function resetM(k){const c=M[k];EDIT[k]=null;c.f.forEach(([f,,t])=>{const e=$(k+'_'+f);if(t=='s')e.selectedIndex=0;else e.value=t=='d'&&f=='tgl'?today():''});if(c.p)$(k+'_kode').value=nextKode(c.p,k);$('cx_'+k).classList.add('hidden')}
-function editM(k,id){const x=by(k,id);EDIT[k]=id;M[k].f.forEach(([f,,t])=>{$(k+'_'+f).value=t=='p'?'':(x[f]??'')});$('cx_'+k).classList.remove('hidden');scrollTo(0,0)}
+function editM(k,id){const x=by(k,id);EDIT[k]=id;M[k].f.forEach(([f,,t])=>{$(k+'_'+f).value=t=='p'?'':(x[f]??'')});$('cx_'+k).classList.remove('hidden');goApp()}
 async function saveM(k){const c=M[k],o={};
 for(const[f,l,t,,r]of c.f){const id=k+'_'+f;let v=V(id).trim();if(r&&!v)return alert('Isi '+l+(f=='jenis'?' (tambah dulu di Master Biaya)':''));
-if(t=='n'){v=v===''?0:Number(v);if(isNaN(v)||v<0)return alert(l+' tidak valid')}if(t=='p'&&v)v=await sha(v);o[f]=v}
+if(t=='n'){v=v===''?0:Number(v);if(isNaN(v)||v<0)return alert(l+' tidak valid')}if(t=='p'&&v){v=await sha(v);if(!v)return alert('Browser ini tidak mendukung enkripsi password (butuh HTTPS). Password tidak disimpan.')}o[f]=v}
 if(c.chk){const m=c.chk(o);if(m)return alert(m)}
 const a=get(k),ed=EDIT[k];if(c.u&&a.some(x=>x[c.u]==o[c.u]&&x.id!=ed))return alert('Kode sudah dipakai');
 if(ed){const x=a.find(y=>y.id==ed);if('pass'in o&&!o.pass)o.pass=x.pass;Object.assign(x,o)}else a.push({id:uid(),...o});
@@ -246,13 +284,14 @@ function calcBk(){const sub=N('bkKursi')*N('bkHarga'),p=promoCalc(V('bkPromo'),s
 function hitungBk(){const c=calcBk();$('bkPm').textContent=c.p.m;$('bkRingkas').innerHTML=ring(c);const m=by('mobil',V('bkMobil'));
 if(m){const u=sum(get('booking').filter(x=>aktif(x)&&x.trip==[V('bkTgl'),V('bkJam'),V('bkRute'),m.id].join('|')),x=>x.kursi);$('bkSisa').textContent=`Kursi terisi ${u} / ${m.kap} • sisa ${m.kap-u}`}else $('bkSisa').textContent=''}
 function resetBk(){['bkNama','bkWa','bkJemput','bkPromo'].forEach(i=>$(i).value='');$('bkKursi').value=1;$('bkDp').value=0;$('bkTgl').value=today();$('bkKode').value=nextKode('BK-TVL-','booking');setHargaBk()}
-function tambahBooking(){const c=calcBk(),tgl=V('bkTgl'),jam=V('bkJam'),m=by('mobil',V('bkMobil')),r=by('rute',V('bkRute')),nama=V('bkNama').trim(),kursi=N('bkKursi'),dp=N('bkDp'),sp=V('bkSopir');
+function tambahBooking(){const c=calcBk(),tgl=V('bkTgl'),jam=V('bkJam'),m=by('mobil',V('bkMobil')),r=by('rute',V('bkRute')),nama=V('bkNama').trim(),kursi=N('bkKursi'),dp=N('bkDp');let sp=V('bkSopir');
 if(!nama)return alert('Isi nama penumpang');if(!tgl||!r||!m)return alert('Lengkapi tanggal, rute, dan armada');
 if(!Number.isInteger(kursi)||kursi<1)return alert('Jumlah kursi minimal 1');if(N('bkHarga')<=0)return alert('Harga/kursi belum terisi');
 if(c.p.bad)return alert(c.p.m);if(dp<0||dp>c.total)return alert('DP tidak boleh melebihi total ('+rp(c.total)+')');
 if(m.status!='Tersedia')return alert('Mobil sedang '+m.status);if(busyMobil(m.id,tgl,tgl,1))return alert('Mobil ini sedang disewa pada tanggal tersebut');
 const trip=[tgl,jam,r.id,m.id].join('|'),used=sum(get('booking').filter(x=>aktif(x)&&x.trip==trip),x=>x.kursi);
 if(used+kursi>m.kap)return alert(`Kursi tidak cukup. Sisa ${m.kap-used} dari ${m.kap}`);
+const ts=(get('booking').find(x=>aktif(x)&&x.trip==trip&&x.sopirId)||{}).sopirId;if(ts){if(sp&&sp!=ts)return alert('Trip ini sudah memakai sopir '+by('sopir',ts).nama+'. Satu trip hanya boleh satu sopir.');sp=ts}
 const e=cekSopir(sp,tgl,tgl,jam,trip);if(e)return alert(e);
 const pel=autoPel(nama,V('bkWa'),V('bkJemput')),x={id:uid(),kode:nextKode('BK-TVL-','booking'),tgl,ruteId:r.id,jam,mobilId:m.id,sopirId:sp,pelId:pel.id,nama,wa:V('bkWa'),jemput:V('bkJemput'),kursi,harga:N('bkHarga'),promo:V('bkPromo').trim().toUpperCase(),diskon:c.p.d,total:c.total,status:'Booking',trip};
 get('booking').push(x);if(dp>0)get('kasir').push({id:uid(),kode:x.kode,tgl:today(),jumlah:dp,metode:V('bkMetode'),ket:'DP / pembayaran awal'});
@@ -275,7 +314,7 @@ save();resetSw();render();alert('Sewa tersimpan! Total '+rp(x.total))}
 
 /* ---------- status, hapus, kasir ---------- */
 function ubahStatus(k,id,st){const x=by(k,id);
-if(st=='Batal'){const p=paid(x.kode);if(p>0){if(confirm(`Sudah ada pembayaran ${rp(p)}.\nOK = DP hangus (tetap jadi pendapatan)\nBatal = dikembalikan (refund)`))x.hangus=p;else get('kasir').push({id:uid(),kode:x.kode,tgl:today(),jumlah:-p,metode:'Refund',ket:'Refund pembatalan'})}else if(!confirm('Batalkan transaksi ini?'))return}
+if(st=='Batal'){if(!confirm('Batalkan transaksi '+x.kode+'?'))return;const p=paid(x.kode);if(p>0){if(confirm(`Sudah ada pembayaran ${rp(p)}.\nOK = DP hangus (tetap jadi pendapatan)\nBatal = dikembalikan (refund)`))x.hangus=p;else get('kasir').push({id:uid(),kode:x.kode,tgl:today(),jumlah:-p,metode:'Refund',ket:'Refund pembatalan'})}}
 if(st=='Selesai'&&k=='sewa'){const d=Number(prompt('Denda keterlambatan / kerusakan (Rp). Kosongkan bila tidak ada.','0'))||0;if(d>0){x.denda=(x.denda||0)+d;x.total+=d}}
 x.status=st;save();render()}
 function delTx(k,id){if(!confirm('Hapus transaksi beserta riwayat pembayarannya?'))return;const x=by(k,id);DB.kasir=get('kasir').filter(p=>p.kode!=x.kode);DB[k]=get(k).filter(y=>y.id!=id);save();render()}
@@ -330,7 +369,8 @@ $('rutePop').innerHTML=get('rute').map(r=>`• ${esc(r.asal)} - ${esc(r.tujuan)}
 const w=get('sopir').filter(s=>s.masa&&days(T,s.masa)<=30).map(s=>`• SIM ${esc(s.nama)} ${s.masa<T?'<b>sudah habis</b>':'habis '+s.masa}`);
 $('warn').innerHTML='<h2>⚠️ Peringatan</h2>'+(w.join('<br>')||'Tidak ada peringatan.');$('warn').classList.toggle('hidden',!w.length);
 renderJadwal();renderLap();hitungBk();hitungSw()}
-function show(id){document.querySelectorAll('.page').forEach(e=>e.classList.add('hidden'));$(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));$('n_'+id).classList.add('active');scrollTo(0,0);render()}
+const goApp=()=>$('app').scrollIntoView({behavior:'smooth',block:'start'});
+function show(id,first){document.querySelectorAll('.page').forEach(e=>e.classList.add('hidden'));$(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));$('n_'+id).classList.add('active');render();if(!first)goApp()}
 
 /* ---------- start ---------- */
 if(!DB.seeded){DB.seeded=1;
@@ -339,5 +379,6 @@ DB.rute=[['R-001','Duri','130 KM','3 Jam',130000],['R-002','Dumai','180 KM','4 J
 DB.sopir=[['SPR-001','Budi','SIM B1','2027-01-01',150000],['SPR-002','Andi','SIM B2','2027-12-01',200000]].map(a=>({id:uid(),kode:a[0],nama:a[1],hp:'0812xxxx',sim:a[2],masa:a[3],status:'Siap',fee:a[4]}));
 DB.paket=[['Sewa Harian 24 Jam','24 Jam',350000],['Sewa 12 Jam','12 Jam',250000],['Antar Jemput Bandara','Sekali Jalan',200000]].map(a=>({id:uid(),nama:a[0],durasi:a[1],harga:a[2],termasuk:'Sopir + BBM'}));
 DB.biaya=['BBM','Ganti Oli','Servis','Cuci Mobil'].map(n=>({id:uid(),nama:n,ket:''}));DB.bayar=['Cash','Transfer Bank','QRIS'].map(n=>({id:uid(),nama:n,rek:''}));save()}
-build();render();Object.keys(M).forEach(resetM);resetBk();resetSw();$('jdTgl').value=today();$('lpDari').value=today().slice(0,8)+'01';$('lpSampai').value=today();show('beranda');
+addEventListener('scroll',()=>$('fab').classList.toggle('hidden',scrollY<300),{passive:true});
+build();render();Object.keys(M).forEach(resetM);resetBk();resetSw();$('jdTgl').value=today();$('lpDari').value=today().slice(0,8)+'01';$('lpSampai').value=today();show('beranda',1);
 </script></body></html>
